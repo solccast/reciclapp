@@ -3,9 +3,28 @@
     <style name="Base.Theme.Estacionresiduos" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:statusBarColor">@android:color/black</item>
         <item name="android:screenOrientation">portrait</item>
+        <item name="android:windowBackground">@color/white</item>
     </style>
 
     <style name="Theme.Estacionresiduos" parent="Base.Theme.Estacionresiduos" />
+
+    <!-- Estilos de la barra de navegación -->
+    <style name="ThemeBottomNavLocal">
+        <item name="colorSecondaryContainer">#DADADA</item>
+        <item name="colorOnSecondaryContainer">#000000</item>
+    </style>
+
+    <!-- Estilos para los chips -->
+    <style name="Widget.App.Chip.Materiales" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:textColor">@color/selector_texto_chip</item>
+        <item name="checkedIconVisible">true</item>
+        <item name="checkedIconTint">#000000</item>
+        <item name="chipIconVisible">false</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="rippleColor">#20000000</item>
+        <item name="chipSurfaceColor">@android:color/transparent</item>
+    </style>
 
     <!-- Los botones la app van a tener el siguiente estilo -->
     <style name="ButtonMoreOption">
