@@ -31,7 +31,7 @@ class BeneficiosAdapter (
         val item = items[position]
         holder.titulo.text = item.titulo
         holder.descripcion.text = item.descripcion
-        holder.puntosNeccesarios.text = item.puntosNecesarios.toString()
+        holder.puntosNeccesarios.text = item.puntosNecesarios.toString() + " ★"
         cargarImagen(holder, item)
         holder.itemView.setOnClickListener { onClick(item) }
     }

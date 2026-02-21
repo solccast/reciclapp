@@ -103,7 +103,7 @@ class BenefitFragment : Fragment() {
             .create()
 
         dialogBinding.txtDialogMensaje.text =
-            "Ingresa tu email para reclamar: ${beneficio.titulo} por ${beneficio.puntosNecesarios}. \nDetalle: ${beneficio.descripcion}"
+            "Ingresa tu email para reclamar: ${beneficio.titulo} por ${beneficio.puntosNecesarios} ★ \nDetalle: ${beneficio.descripcion}"
 
         dialogBinding.btnCancelar.setOnClickListener {
             dialog.dismiss()
