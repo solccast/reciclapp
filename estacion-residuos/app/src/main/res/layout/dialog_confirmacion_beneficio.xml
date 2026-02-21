@@ -23,6 +23,7 @@
             android:text="¡Estás a punto de canjear tus puntos!"
             android:textSize="20sp"
             android:textStyle="bold"
+            android:textAlignment="center"
             android:textColor="#000000"/>
 
         <TextView
@@ -31,7 +32,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Vas a canjear 'Cafe con leche' por 50 puntos."
-            android:textAlignment="center"
             android:textSize="16sp"
             android:textColor="#666666"/>
 
@@ -65,13 +65,13 @@
 
             <Button
                 android:id="@+id/btnCancelar"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
-                android:text="Cancelar"
-                android:textColor="#666666"/>
+                android:backgroundTint="#B3B3B3"
+                android:textColor="#2C2C2C"
+                android:text="Cancelar" />
 
             <Button
                 android:id="@+id/btnConfirmar"
@@ -80,7 +80,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:text="Confirmar"
-                android:backgroundTint="#000000"/>
+                android:backgroundTint="#2C2C2C"
+                android:textColor="@color/white"/>
         </LinearLayout>
 
         <include

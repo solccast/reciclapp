@@ -5,7 +5,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import com.example.estacion_residuos.R
-import com.google.android.material.chip.Chip
+import com.google.android.material.button.MaterialButton
 import androidx.fragment.app.commit
 
 class StatsFragment : Fragment(R.layout.fragment_stats){
@@ -19,14 +19,14 @@ class StatsFragment : Fragment(R.layout.fragment_stats){
         }
 
         //Cnofiguramos los chips de selección
-        val chipMateriales = view.findViewById<Chip>(R.id.chipTipoMaterial)
-        val chipPuntos = view.findViewById<Chip>(R.id.chipPuntosStats)
+        val btnMateriales = view.findViewById<MaterialButton>(R.id.btnMateriales)
+        val btnPuntos = view.findViewById<MaterialButton>(R.id.btnPuntos)
 
-        chipMateriales.setOnClickListener {
+        btnMateriales.setOnClickListener {
             replaceChildFragment(ResiduosStatsFragment())
         }
 
-        chipPuntos.setOnClickListener {
+        btnPuntos.setOnClickListener {
             replaceChildFragment(PuntosStatsFragment())
         }
 

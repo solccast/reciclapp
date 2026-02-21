@@ -51,8 +51,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Semanal"
+            android:textColor="@color/selector_texto_chip"
             android:textAllCaps="false"
-            app:cornerRadius="10dp" />
+            app:strokeColor="@color/selector_borde_toggle"
+            app:strokeWidth="1dp"
+            app:backgroundTint="@color/selector_fondo_toggle"
+            app:cornerRadius="10dp"
+            app:rippleColor="#20000000"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRankingHistorico"
@@ -60,15 +65,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Histórico"
+            android:textColor="@color/selector_texto_chip"
             android:textAllCaps="false"
-            app:cornerRadius="10dp" />
+            app:strokeColor="@color/selector_borde_toggle"
+            app:strokeWidth="1dp"
+            app:backgroundTint="@color/selector_fondo_toggle"
+            app:cornerRadius="10dp"
+            app:rippleColor="#20000000"/>
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/background_ranking">
+        android:layout_height="match_parent">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -91,16 +100,16 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipTodos"
-                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    style="@style/Widget.App.Chip.Materiales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checked="true"
                     android:text="Todos"
+                    android:checked="true"
                     app:chipBackgroundColor="@color/background_component_selected" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipPapel"
-                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    style="@style/Widget.App.Chip.Materiales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Papel"
@@ -109,7 +118,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipVidrio"
-                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    style="@style/Widget.App.Chip.Materiales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Vidrio"
@@ -117,7 +126,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipCarton"
-                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    style="@style/Widget.App.Chip.Materiales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Cartón"
@@ -125,7 +134,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipPlastico"
-                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    style="@style/Widget.App.Chip.Materiales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Plástico"
@@ -133,7 +142,7 @@
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipMetal"
-                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    style="@style/Widget.App.Chip.Materiales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Metal"
