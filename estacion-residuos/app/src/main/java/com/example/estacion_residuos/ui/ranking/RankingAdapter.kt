@@ -32,7 +32,7 @@ class RankingAdapter: RecyclerView.Adapter<RankingAdapter.ViewHolder>() {
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.tvPoints.text = item.total_puntos.toString()
+        holder.tvPoints.text = item.total_puntos.toString() + " ★"
         holder.tvUsername.text = item.username
         holder.tvPosition.text = (position + 1).toString()
     }
