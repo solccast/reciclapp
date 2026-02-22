@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="#F1F5E9"
+        android:background="#88CFF7D3"
         android:padding="24dp"
         android:gravity="center">
 
@@ -52,7 +52,7 @@
             android:layout_marginTop="16dp"
             android:text="Aceptar"
 
-            app:backgroundTint="@color/basura_verde"
+            app:backgroundTint="@color/green"
             app:cornerRadius="24dp"/>
 
         <TextView
@@ -62,7 +62,7 @@
             android:layout_marginTop="12dp"
             android:padding="8dp"
             android:text="@string/clasificacion_erronea"
-            android:textColor="@color/blue"
+            android:textColor="#388CDE"
             android:textSize="14sp"
             android:gravity="center"
             android:clickable="true"
