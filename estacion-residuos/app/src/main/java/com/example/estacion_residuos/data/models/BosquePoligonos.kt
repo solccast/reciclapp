@@ -80,7 +80,7 @@ object BosquePoligonos {
         PointF(0.0898438f, 0.5683594f),
         PointF(0.0605469f, 0.5546875f)
         ),
-        colorHex = "#99827717"
+        colorHex = "#99FFAB00"
     )
 
     private val poligonoPasto = ZonaBosque(
