@@ -3,6 +3,7 @@ package com.example.estacion_residuos.ui.utils
 import android.app.AlertDialog
 import android.content.Context
 import android.view.LayoutInflater
+import android.widget.Button
 import android.widget.NumberPicker
 import com.example.estacion_residuos.R
 import java.text.DateFormatSymbols
@@ -32,6 +33,8 @@ object DatePickerHelper {
 
         val monthPicker = dialogView.findViewById<NumberPicker>(R.id.picker_month)
         val yearPicker = dialogView.findViewById<NumberPicker>(R.id.picker_year)
+        val btnConfirmar = dialogView.findViewById<Button>(R.id.btnConfirmar)
+        val btnCancelar = dialogView.findViewById<Button>(R.id.btnCancelar)
 
         // fecha actual para los límites
         val (añoActual, mesActual) = obtenerFechaActual()
@@ -40,8 +43,6 @@ object DatePickerHelper {
 
         yearPicker.minValue = añoActual - 5
         yearPicker.maxValue = añoActual
-
-
         yearPicker.value = if (currentYear > añoActual) añoActual else currentYear //para q no elija un año del futuro
 
         fun actualizarLimiteMeses(añoSeleccionado: Int) {
@@ -55,7 +56,6 @@ object DatePickerHelper {
 
         monthPicker.minValue = 1
         monthPicker.displayedValues = meses
-
         actualizarLimiteMeses(yearPicker.value)
         monthPicker.value = currentMonth
 
@@ -63,14 +63,22 @@ object DatePickerHelper {
             actualizarLimiteMeses(newVal)
         }
 
-        AlertDialog.Builder(context)
+        // Crear y mostrar el diálogo
+        val dialog = AlertDialog.Builder(context)
             .setView(dialogView)
-            .setPositiveButton("Aceptar") { _, _ ->
-                onDateSelected(yearPicker.value, monthPicker.value)
-            }
-            .setNegativeButton("Cancelar", null)
             .create()
-            .show()
+
+        // Configurar acciones de tus botones personalizados
+        btnConfirmar.setOnClickListener {
+            onDateSelected(yearPicker.value, monthPicker.value)
+            dialog.dismiss()
+        }
+
+        btnCancelar.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     fun obtenerTextoPeriodo(year: Int, month: Int): String {

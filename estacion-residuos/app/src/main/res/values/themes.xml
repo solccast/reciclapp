@@ -8,6 +8,12 @@
 
     <style name="Theme.Estacionresiduos" parent="Base.Theme.Estacionresiduos" />
 
+    <!-- Estilos para el input de correo -->
+    <style name="MiTemaInputNegro">
+        <item name="colorControlActivated">#000000</item>
+        <item name="colorControlHighlight">#33000000</item>
+    </style>
+
     <!-- Estilos de la barra de navegación -->
     <style name="ThemeBottomNavLocal">
         <item name="colorSecondaryContainer">#DADADA</item>

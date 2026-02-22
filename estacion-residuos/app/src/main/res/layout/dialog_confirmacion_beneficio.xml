@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="24dp"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="14dp"
     app:cardElevation="8dp"
     app:cardBackgroundColor="@android:color/white">
 
@@ -19,7 +19,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
             android:text="¡Estás a punto de canjear tus puntos!"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -30,7 +30,7 @@
             android:id="@+id/txtDialogMensaje"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+
             android:text="Vas a canjear 'Cafe con leche' por 50 puntos."
             android:textSize="16sp"
             android:textColor="#666666"/>
@@ -43,8 +43,10 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:hint="Correo electrónico"
+            android:theme="@style/MiTemaInputNegro"
             app:boxStrokeColor="#000000"
-            app:hintTextColor="#666666">
+            app:hintTextColor="#666666"
+            app:cursorColor="#000000">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmailBeneficio"
