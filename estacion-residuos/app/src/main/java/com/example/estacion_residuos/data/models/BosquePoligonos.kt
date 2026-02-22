@@ -246,7 +246,7 @@ object BosquePoligonos {
             PointF(0.4238281f, 0.7802734f),
             PointF(0.3505859f, 0.7402344f)
         ),
-        colorHex = "#339e9a53"
+        colorHex ="#99FFAB00"
     )
 
     private val poligonoBolsaBasura = ZonaBosque(
