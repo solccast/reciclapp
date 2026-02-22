@@ -214,6 +214,11 @@ class ScannerActivity : AppCompatActivity() {
             onReportar()
         }
         dialog.show()
+
+        //Modifico el tamaño de la card
+        val width = (280 * resources.displayMetrics.density).toInt()
+        val height = (430 * resources.displayMetrics.density).toInt()
+        dialog.window?.setLayout(width, height)
     }
 
         private fun showQrInvalidoDialog() {
@@ -223,6 +228,9 @@ class ScannerActivity : AppCompatActivity() {
                 .setView(binding.root)
                 .setCancelable(false)
                 .create()
+
+            //Para que se noten los bordes redondeados
+            dialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
 
             binding.btnRetry.setOnClickListener {
                 dialog.dismiss()
@@ -234,5 +242,10 @@ class ScannerActivity : AppCompatActivity() {
                 finish() // Retorna a la última sección navegada
             }
             dialog.show()
+
+            // Modifico el tamaño de la card
+            val width = (280 * resources.displayMetrics.density).toInt()
+            val height = (430 * resources.displayMetrics.density).toInt()
+            dialog.window?.setLayout(width, height)
         }
     }
