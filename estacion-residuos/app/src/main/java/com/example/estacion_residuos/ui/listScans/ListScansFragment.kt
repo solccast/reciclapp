@@ -70,8 +70,8 @@ class ListScansFragment : Fragment() {
             TapTargetUtils.showInfoOverlay(
                 activity = requireActivity(),
                 targetView = binding.ivInfo,
-                title = "Aquí ves los escaneos realizados, estado actual y puntos obtenidos.",
-                description ="Recuerda que tienes un día para contestar la pregunta asignada a cada escaneo ⏱️"
+                title = "Acá vas a ver los escaneos realizados, puntos obtenidos y el estado actual de las preguntas.",
+                description = "Accedé a la pregunta tocando la zona que titila en el bosque. Recordá que tenés un día para contestar ⏱️"
             )
         }
     }
