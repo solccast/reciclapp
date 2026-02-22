@@ -1,15 +1,15 @@
 package com.example.estacion_residuos.ui.utils
 
-import android.app.DatePickerDialog
+import android.app.AlertDialog
 import android.content.Context
-import android.content.res.Resources
-import android.view.View
+import android.view.LayoutInflater
+import android.widget.NumberPicker
+import com.example.estacion_residuos.R
 import java.text.DateFormatSymbols
 import java.util.Locale
 import java.util.Calendar
 
 object DatePickerHelper {
-
     fun obtenerFechaActual(): Pair<Int, Int> {
         val calendar = Calendar.getInstance()
         return Pair(
@@ -19,7 +19,7 @@ object DatePickerHelper {
     }
 
     /**
-     * Muestra un DatePickerDialog configurado para seleccionar solo Mes y Año.
+     * Muestra un diálogo personalizado con NumberPickers para Mes y Año.
      */
     fun mostrarSelectorMes(
         context: Context,
@@ -27,33 +27,56 @@ object DatePickerHelper {
         currentMonth: Int,
         onDateSelected: (year: Int, month: Int) -> Unit
     ) {
-        val dialog = DatePickerDialog(
-            context,
-            { _, year, month, _ ->
-                // month viene de 0..11, sumamos 1 para el estándar 1..12
-                onDateSelected(year, month + 1)
-            },
-            currentYear,
-            currentMonth - 1, // Restamos 1 porque DatePicker usa 0..11
-            1
-        )
+        val inflater = LayoutInflater.from(context)
+        val dialogView = inflater.inflate(R.layout.dialog_month_year_picker, null)
 
-        // Intentar ocultar el selector de día mediante reflexión/recursos del sistema
-        try {
-            val daySpinnerId = Resources.getSystem().getIdentifier("day", "id", "android")
-            if (daySpinnerId != 0) {
-                dialog.datePicker.findViewById<View>(daySpinnerId)?.visibility = View.GONE
+        val monthPicker = dialogView.findViewById<NumberPicker>(R.id.picker_month)
+        val yearPicker = dialogView.findViewById<NumberPicker>(R.id.picker_year)
+
+        // fecha actual para los límites
+        val (añoActual, mesActual) = obtenerFechaActual()
+
+        val meses = DateFormatSymbols(Locale("es", "ES")).months.filter { it.isNotEmpty() }.toTypedArray()
+
+        yearPicker.minValue = añoActual - 5
+        yearPicker.maxValue = añoActual
+
+
+        yearPicker.value = if (currentYear > añoActual) añoActual else currentYear //para q no elija un año del futuro
+
+        fun actualizarLimiteMeses(añoSeleccionado: Int) {
+            if (añoSeleccionado == añoActual) {
+                monthPicker.maxValue = mesActual //seteamos el máximo permitido
+                if (monthPicker.value > mesActual) monthPicker.value = mesActual
+            } else {
+                monthPicker.maxValue = 12
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
 
-        dialog.show()
+        monthPicker.minValue = 1
+        monthPicker.displayedValues = meses
+
+        actualizarLimiteMeses(yearPicker.value)
+        monthPicker.value = currentMonth
+
+        yearPicker.setOnValueChangedListener { _, _, newVal ->
+            actualizarLimiteMeses(newVal)
+        }
+
+        AlertDialog.Builder(context)
+            .setView(dialogView)
+            .setPositiveButton("Aceptar") { _, _ ->
+                onDateSelected(yearPicker.value, monthPicker.value)
+            }
+            .setNegativeButton("Cancelar", null)
+            .create()
+            .show()
     }
 
-
-    fun obtenerTextoPeriodo(year: Int, month: Int): String { //formatea el texto para que el selector muestre el mes y año
-        val mesNombre = DateFormatSymbols(Locale("es", "ES")).months[month - 1]
+    fun obtenerTextoPeriodo(year: Int, month: Int): String {
+        val symbols = DateFormatSymbols(Locale("es", "ES"))
+        val mesNombre = symbols.months[month - 1]
         return "${mesNombre.replaceFirstChar { it.uppercase() }} $year"
     }
+
 }
