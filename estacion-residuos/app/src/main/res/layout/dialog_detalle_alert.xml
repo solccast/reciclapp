@@ -37,8 +37,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:backgroundTint="#2C2C2C"
-            android:textColor="@color/white"
+            android:backgroundTint="@color/basura_verde"
+            android:textColor="@color/black"
             android:text="¡Ok!"
             android:textAllCaps="false"/>
 
