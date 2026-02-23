@@ -50,7 +50,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Aceptar"
-
             app:backgroundTint="@color/green"
             app:cornerRadius="24dp"/>
 
@@ -61,7 +60,7 @@
             android:layout_marginTop="12dp"
             android:padding="8dp"
             android:text="@string/clasificacion_erronea"
-            android:textColor="#388CDE"
+            android:textColor="#216AAF"
             android:textSize="14sp"
             android:gravity="center"
             android:clickable="true"

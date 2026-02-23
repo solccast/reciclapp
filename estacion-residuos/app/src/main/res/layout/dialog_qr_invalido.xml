@@ -10,7 +10,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#C62828"
+        android:background="#88CFF7D3"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="24dp">
@@ -37,11 +37,11 @@
 
         <ImageView
             android:id="@+id/imgQr"
-            android:layout_width="150dp"
+            android:layout_width="176dp"
             android:layout_height="150dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:contentDescription="@string/qr_example_image"
-            android:src="@drawable/image_qr_valid" />
+            android:src="@drawable/qr_invalido_ft2" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
@@ -50,7 +50,7 @@
             android:layout_marginTop="16dp"
             android:text="@string/escanear_nuevamente"
             android:textColor="@color/white"
-            app:backgroundTint="#2C2C2C"
+            app:backgroundTint="@color/green"
             app:cornerRadius="24dp" />
 
         <TextView
@@ -63,7 +63,7 @@
             android:gravity="center"
             android:padding="8dp"
             android:text="@string/volver_inicio"
-            android:textColor="@color/black"
+            android:textColor="#216AAF"
             android:textSize="14sp" />
 
     </LinearLayout>
