@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
@@ -88,16 +89,29 @@ class ListScansFragment : Fragment() {
     }
 
     private fun observeScans() {
+        viewModel.isLoading.observe(viewLifecycleOwner){ isLoading ->
+            binding.loadingScans.root.isVisible = isLoading
+
+            if (isLoading){
+                binding.recyclerResiduos.isVisible = false //listado no se muestra
+                binding.listaVaciaEscaneos.root.isVisible = false //lista vacía no se muestra
+            } else {
+                binding.recyclerResiduos.isVisible = true
+            }
+
+        }
         viewModel.escaneos.observe(viewLifecycleOwner) { escaneos ->
-            adapter.submitList(escaneos)
+            if (viewModel.isLoading.value == false){
+                adapter.submitList(escaneos)
+                val isEmpty = escaneos.isNullOrEmpty()
+                binding.recyclerResiduos.visibility =
+                    if (isEmpty) View.GONE else View.VISIBLE
 
-            val isEmpty = escaneos.isNullOrEmpty()
+                binding.listaVaciaEscaneos.root.visibility =
+                    if (isEmpty) View.VISIBLE else View.GONE
 
-            binding.recyclerResiduos.visibility =
-                if (isEmpty) View.GONE else View.VISIBLE
+            }
 
-            binding.listaVaciaEscaneos.root.visibility =
-                if (isEmpty) View.VISIBLE else View.GONE
         }
     }
 

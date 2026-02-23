@@ -18,11 +18,14 @@ class ListScansViewModel(
     private val _escaneos = MutableLiveData<List<ResiduoEscaneadoUi>>()
     val escaneos: LiveData<List<ResiduoEscaneadoUi>> = _escaneos
     private var scansJob: Job? = null
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
 
     fun loadScans(userId: Int) {
         scansJob?.cancel()
 
         scansJob = viewModelScope.launch {
+            _isLoading.value = true
             escaneosRepo.obtenerEscaneosUsuario(userId)
                 .map { scans ->
                     scans.map { scan ->
@@ -30,7 +33,10 @@ class ListScansViewModel(
                         scan.toUi(estado)
                     }
                 }
-                .collect { _escaneos.value = it }
+                .collect { uiScans ->
+                    _isLoading.value = false
+                    _escaneos.value = uiScans
+                }
         }
     }
 }
