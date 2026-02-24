@@ -285,7 +285,7 @@ class RecyclingMapActivity : AppCompatActivity() {
                     longitude = -57.9495
                 ),
                 RecyclingPoint(
-                    name = "Estación Ingeniería",
+                    name = "Estación Bellas Artes",
                     latitude = -34.915,
                     longitude = -57.951
                 ),
