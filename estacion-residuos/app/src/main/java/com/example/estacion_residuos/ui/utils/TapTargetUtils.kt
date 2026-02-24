@@ -25,9 +25,9 @@ object TapTargetUtils {
             TapTarget.forView(
                 targetView,
                 "¡Escaneá desde acá! ♻️",
-                "Usá el botón central para escanear residuos.\n" +
+                "Usá el botón central para escanear residuos y ganar puntos.\n" +
                         "Cada escaneo genera una trivia 🧠\n" +
-                        "Respondé bien y ganá puntos ⭐"
+                        "Respondé bien y mejora tu bosque ⭐"
             )
                 .outerCircleColor(R.color.basura_verde)
                 .targetCircleColor(android.R.color.white)
