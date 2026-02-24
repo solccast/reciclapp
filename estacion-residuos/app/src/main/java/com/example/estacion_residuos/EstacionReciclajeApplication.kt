@@ -23,7 +23,7 @@ import com.example.estacion_residuos.repository.UsuarioRepository
 class EstacionReciclajeApplication : Application() {
     val database by lazy { DatabaseProvider.getDatabase(this) }
     val usuarioRepository by lazy { UsuarioRepository(database.usuarioDao()) }
-    val canjeRepository by lazy { CanjeRepository(database.canjeDao(),database.usuarioDao()) }
+    val canjeRepository by lazy { CanjeRepository(database.canjeDao(),database.usuarioDao(),this) }
     val escaneosRepository by lazy { ResiduoEscaneadoRepository(database.residuoEscaneadoDao()) }
 
     val bosqueRepository by lazy { BosqueRepository(database.bosqueDao()) }
@@ -41,7 +41,6 @@ class EstacionReciclajeApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         OsmdroidInitializer.init(this)
-        ServicioMailBeneficiosRetrofit.init(this)
         DatabaseSeed.seedPreguntasIfNeeded(this)
     }
 }

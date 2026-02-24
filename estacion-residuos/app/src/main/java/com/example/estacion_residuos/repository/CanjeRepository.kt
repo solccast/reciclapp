@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.repository
 
+import android.content.Context
 import com.example.estacion_residuos.data.exception.BeneficioException
 import com.example.estacion_residuos.data.local.dao.CanjeDao
 import com.example.estacion_residuos.data.local.dao.UsuarioDao
@@ -14,9 +15,10 @@ import java.util.Date
 
 class CanjeRepository (
     private val canjeDao: CanjeDao,
-    private val usuarioDao: UsuarioDao
+    private val usuarioDao: UsuarioDao,
+    private val context: Context
 ){
-    private val canjeApiRepository = CanjeApiRepository()
+    private val canjeApiRepository = CanjeApiRepository(context)
 
     fun insert(canje: Canje) = canjeDao.insert(canje)
     fun getCanjesHistorico(userId: Int): Flow<List<CanjeConBeneficio>> = canjeDao.getHistorialCanjes(userId)
