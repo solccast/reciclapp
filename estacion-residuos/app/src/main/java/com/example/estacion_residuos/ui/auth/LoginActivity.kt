@@ -1,6 +1,8 @@
 package com.example.estacion_residuos.ui.auth
 
 import android.os.Bundle
+import android.app.AlertDialog
+import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -87,6 +89,45 @@ class LoginActivity : AppCompatActivity() {
         binding.ivRecyclingPoints.setOnClickListener {
             startActivity(Intent(this, RecyclingMapActivity::class.java))
         }
+        //Para la configuración
+        binding.ivConfig.setOnClickListener {
+            crearDialogoDeConfiguración()
+        }
+    }
+
+    private fun crearDialogoDeConfiguración() {
+        val builder = AlertDialog.Builder(this)
+        val view = layoutInflater.inflate(R.layout.dialog_config_url, null)
+
+        val etUrl = view.findViewById<EditText>(R.id.etSettingsUrl)
+        val btnConfirmar = view.findViewById<Button>(R.id.btnConfirmar)
+        val btnCancelar = view.findViewById<Button>(R.id.btnCancelar)
+
+        val prefs = getSharedPreferences("AppConfig", MODE_PRIVATE)
+        val urlGuardada = prefs.getString("server_url", "")
+        etUrl.setText(urlGuardada)
+
+        builder.setView(view)
+        val dialog = builder.create()
+
+        btnConfirmar.setOnClickListener {
+            val urlInput = etUrl.text.toString().trim().trimEnd('/')
+            if (urlInput.isEmpty()) {
+                etUrl.error = "El campo no puede estar vacío"
+            } else if (!urlInput.startsWith("https://") && !urlInput.startsWith("http://")) {
+                etUrl.error = "La URL debe comenzar con http:// o https://"
+            } else {
+                prefs.edit().putString("server_url", urlInput).apply()
+                Toast.makeText(this, "Configuración guardada", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
+        }
+
+        btnCancelar.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     private fun isFormValid(): Boolean {
