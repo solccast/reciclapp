@@ -16,6 +16,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.estacion_residuos.data.models.TipoResiduo
+import com.example.estacion_residuos.repository.RankingRepository
 import com.example.estacion_residuos.ui.utils.setupLoading
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
@@ -23,7 +24,9 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
-    private val viewModel: RankingViewModel by viewModels()
+    private val viewModel: RankingViewModel by viewModels {
+        RankingViewModelFactory(RankingRepository(requireContext()))
+    }
     private var semanal = true
     private var materialSeleccionado: TipoResiduo? = null //Tomaré null como que ignifica el global o todos
 
