@@ -4,11 +4,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
-import android.widget.ImageButton
 import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -17,7 +13,6 @@ import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.utils.Periodo
-import com.example.estacion_residuos.ui.utils.formatDate
 import com.example.estacion_residuos.ui.utils.setupLoading
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 import com.google.android.material.chip.Chip

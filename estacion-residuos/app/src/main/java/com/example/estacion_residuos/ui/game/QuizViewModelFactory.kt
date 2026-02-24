@@ -14,9 +14,9 @@ class QuizViewModelFactory(
     private val bosqueRepo: BosqueRepository
 ) : ViewModelProvider.Factory {
 
+    @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(QuizViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
             return QuizViewModel(preguntaRepo, juegoRepo, usuarioRepo, bosqueRepo) as T
         }
         throw IllegalArgumentException("Unknown ViewModel")

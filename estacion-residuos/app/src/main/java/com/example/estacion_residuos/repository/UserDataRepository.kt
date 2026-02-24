@@ -1,12 +1,13 @@
 package com.example.estacion_residuos.repository
 
+import android.content.Context
 import com.example.estacion_residuos.data.exception.UserDataException
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.model.userData.UserDataResponse
 import java.io.IOException
 
-class UserDataRepository{
-    private val api = RetrofitClient.userDataApi   //Esto en realidad deberia inyectarse
+class UserDataRepository(private val context: Context){
+    private val api get() = RetrofitClient.userDataApi(context = context.applicationContext)
 
     suspend fun userData(): UserDataResponse {
         try {

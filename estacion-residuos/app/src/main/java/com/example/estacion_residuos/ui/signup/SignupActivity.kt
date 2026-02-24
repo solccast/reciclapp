@@ -6,8 +6,10 @@ import android.text.InputType
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import android.widget.*
+import androidx.activity.viewModels
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
+import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.MainActivity
 import com.example.estacion_residuos.R
 import com.example.estacion_residuos.data.local.db.DatabaseProvider
@@ -18,8 +20,9 @@ import com.example.estacion_residuos.ui.auth.UserDataState
 import com.example.estacion_residuos.ui.auth.UserDataViewModel
 
 class SignupActivity : AppCompatActivity() {
-    //Variable para mantener los datos de UI
-    private lateinit var signupViewModel: SignupViewModel
+    private val signupViewModel: SignupViewModel by viewModels {
+        SignupViewModelFactory((application as EstacionReciclajeApplication).authRepository)
+    }
     //Necesito saber el id que se le asigno al usuario una vez creado
     private lateinit var userViewModel: UserDataViewModel
     //Variables de mi UI
@@ -58,13 +61,11 @@ class SignupActivity : AppCompatActivity() {
 
     private fun initViewModel() {
 
-        signupViewModel = ViewModelProvider(this)[SignupViewModel::class.java]
-
         val database = DatabaseProvider.getDatabase(applicationContext)
 
         val usuarioRepository = UsuarioRepository(usuarioDao = database.usuarioDao())
 
-        val userDataRepository = UserDataRepository()
+        val userDataRepository = UserDataRepository(applicationContext)
 
         val factory = UserDataViewModelFactory(
             usuarioRepository,

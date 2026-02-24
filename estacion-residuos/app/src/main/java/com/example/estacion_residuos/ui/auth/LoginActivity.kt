@@ -17,8 +17,8 @@ import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.ui.signup.SignupActivity
 import androidx.core.widget.doAfterTextChanged
 import com.example.estacion_residuos.EstacionReciclajeApplication
+import com.example.estacion_residuos.data.config.AppConfigManager
 import com.example.estacion_residuos.databinding.ActivityLoginBinding
-import com.example.estacion_residuos.repository.AuthRepository
 import com.example.estacion_residuos.ui.maps.RecyclingMapActivity
 import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
 
@@ -27,7 +27,9 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
 
     private val authViewModel: AuthViewModel by viewModels {
-        AuthViewModelFactory(AuthRepository())
+        AuthViewModelFactory(
+            (application as EstacionReciclajeApplication).authRepository
+        )
     }
 
     private val userViewModel: UserDataViewModel by viewModels {
@@ -103,24 +105,29 @@ class LoginActivity : AppCompatActivity() {
         val btnConfirmar = view.findViewById<Button>(R.id.btnConfirmar)
         val btnCancelar = view.findViewById<Button>(R.id.btnCancelar)
 
-        val prefs = getSharedPreferences("AppConfig", MODE_PRIVATE)
-        val urlGuardada = prefs.getString("server_url", "")
-        etUrl.setText(urlGuardada)
+        // Obtener URL actual (guardada o default)
+        val urlActual = AppConfigManager.getBaseUrl(this)
+        etUrl.setText(urlActual)
 
         builder.setView(view)
         val dialog = builder.create()
 
         btnConfirmar.setOnClickListener {
-            val urlInput = etUrl.text.toString().trim().trimEnd('/')
-            if (urlInput.isEmpty()) {
-                etUrl.error = "El campo no puede estar vacío"
-            } else if (!urlInput.startsWith("https://") && !urlInput.startsWith("http://")) {
-                etUrl.error = "La URL debe comenzar con http:// o https://"
-            } else {
-                prefs.edit().putString("server_url", urlInput).apply()
-                Toast.makeText(this, "Configuración guardada", Toast.LENGTH_SHORT).show()
-                dialog.dismiss()
+            var urlInput = etUrl.text.toString().trim()
+
+            if (!AppConfigManager.isValidUrl(urlInput)) {
+                etUrl.error = "Ingrese una URL válida (http:// o https://)"
+                return@setOnClickListener
             }
+            // Retrofit exige que termine en '/'
+            if (!urlInput.endsWith("/")) {
+                urlInput += "/"
+            }
+            AppConfigManager.saveBaseUrl(this, urlInput)
+            // Resetea retrofit
+            Toast.makeText(this, "Configuración guardada", Toast.LENGTH_SHORT).show()
+            dialog.dismiss()
+            recreate()
         }
 
         btnCancelar.setOnClickListener {
@@ -129,7 +136,6 @@ class LoginActivity : AppCompatActivity() {
 
         dialog.show()
     }
-
     private fun isFormValid(): Boolean {
         var isValid = true
         if (binding.etUsername.text.isBlank()) {

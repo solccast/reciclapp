@@ -8,8 +8,10 @@ import com.example.estacion_residuos.data.exception.SignupException
 import com.example.estacion_residuos.repository.AuthRepository
 import kotlinx.coroutines.launch
 
-class SignupViewModel: ViewModel() {
-    private val authRepository = AuthRepository()
+class SignupViewModel(
+    private val authRepository: AuthRepository
+): ViewModel() {
+
     private val _signupState = MutableLiveData<SignupState>()
     val signupState: LiveData<SignupState> = _signupState
 

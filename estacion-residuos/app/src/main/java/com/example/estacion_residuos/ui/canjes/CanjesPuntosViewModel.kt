@@ -47,9 +47,9 @@ class CanjesPuntosViewModel (private val userId: Int, private val repository: Ca
 }
 
 class CanjesPuntosViewModelFactory(private val userId:Int, private val repository: CanjeRepository) : ViewModelProvider.Factory{
+    @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(CanjesPuntosViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
             return CanjesPuntosViewModel(userId, repository) as T
         }
         throw IllegalArgumentException("Unknown viewmodel class")

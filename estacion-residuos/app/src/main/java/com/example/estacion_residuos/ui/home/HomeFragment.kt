@@ -20,7 +20,6 @@ import com.example.estacion_residuos.data.models.BosquePoligonos
 import com.example.estacion_residuos.data.models.ZonaBosque
 import com.example.estacion_residuos.data.session.SessionManager
 import com.example.estacion_residuos.databinding.FragmentHomeBinding
-import com.example.estacion_residuos.ui.auth.AuthEvents
 import com.example.estacion_residuos.ui.game.QuizActivity
 import com.example.estacion_residuos.ui.utils.TapTargetUtils
 import kotlinx.coroutines.launch

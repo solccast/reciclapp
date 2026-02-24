@@ -1,5 +1,6 @@
 package com.example.estacion_residuos.repository
 
+import android.content.Context
 import com.example.estacion_residuos.data.exception.AuthException
 import com.example.estacion_residuos.data.exception.SignupException
 import com.example.estacion_residuos.data.remote.RetrofitClient
@@ -10,10 +11,12 @@ import com.example.estacion_residuos.data.remote.model.signup.SignupRequest
 import com.example.estacion_residuos.data.remote.model.signup.SignupResponse
 import java.io.IOException
 
-class AuthRepository {
+class AuthRepository(
+    private val context: Context
+) {
 
-    private val api: AuthApi = RetrofitClient.authApi
-
+    private val api: AuthApi
+        get() = RetrofitClient.authApi(context)
     suspend fun login(username: String, password: String): LoginResponse {
         try {
             val response = api.login(LoginRequest(username, password))
@@ -21,14 +24,12 @@ class AuthRepository {
             if (response.isSuccessful && response.body() != null) {
                 return response.body()!!
             } else {
-                // Backend respondió pero con error
                 when (response.code()) {
                     400, 401 -> throw AuthException.InvalidCredentials
                     else -> throw AuthException.ServerError
                 }
             }
         } catch (e: IOException) {
-            // No hay conexión / servidor caído
             throw AuthException.NetworkError
         }
     }
@@ -49,5 +50,4 @@ class AuthRepository {
             throw SignupException.NetworkError
         }
     }
-
 }

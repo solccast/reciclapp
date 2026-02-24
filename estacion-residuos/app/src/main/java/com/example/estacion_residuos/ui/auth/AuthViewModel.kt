@@ -11,7 +11,7 @@ import com.example.estacion_residuos.data.exception.AuthException
 import com.example.estacion_residuos.data.session.SessionManager
 
 class AuthViewModel(
-    private val authRepository: AuthRepository = AuthRepository()
+    private val authRepository: AuthRepository
 ) : ViewModel() {
 
     private val _loginState = MutableLiveData<LoginState>()

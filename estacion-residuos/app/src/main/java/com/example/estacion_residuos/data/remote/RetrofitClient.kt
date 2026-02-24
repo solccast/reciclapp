@@ -12,53 +12,65 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import com.example.estacion_residuos.BuildConfig
+import com.example.estacion_residuos.data.config.AppConfigManager
 
 object RetrofitClient {
 
-    private const val BASE_URL = BuildConfig.BASE_URL_ESTACION_RESIDUOS_BACKEND
-
-    lateinit var retrofit: Retrofit
-    lateinit var authApi: AuthApi
-    lateinit var userDataApi: UserDataApi
-    lateinit var rankingApi: RankingApi
-    lateinit var residuosApi: ResiduosApi
-
-    lateinit var residuoStatApi: ResiduoStatApi
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
     }
-    private lateinit var client: OkHttpClient
 
-    private fun createRefreshApi(): AuthApi {
-        val basicClient = OkHttpClient.Builder().build()
-        return Retrofit.Builder()
-            .baseUrl(BASE_URL)
-            .client(basicClient)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(AuthApi::class.java)
+    @Volatile
+    private var currentBaseUrl: String? = null
+
+    @Volatile
+    private var retrofit: Retrofit? = null
+
+    private fun getRetrofit(context: Context): Retrofit {
+        val baseUrl = AppConfigManager.getBaseUrl(context.applicationContext)
+
+        if (retrofit == null || baseUrl != currentBaseUrl) {
+            synchronized(this) {
+                if (retrofit == null || baseUrl != currentBaseUrl) {
+
+                    val refreshApi = Retrofit.Builder()
+                        .baseUrl(baseUrl)
+                        .addConverterFactory(GsonConverterFactory.create())
+                        .build()
+                        .create(AuthApi::class.java)
+
+                    val client = OkHttpClient.Builder()
+                        .addInterceptor(logging)
+                        .addInterceptor(AuthInterceptor(context.applicationContext))
+                        .authenticator(TokenAuthenticator(context.applicationContext, refreshApi))
+                        .build()
+
+                    retrofit = Retrofit.Builder()
+                        .baseUrl(baseUrl)
+                        .client(client)
+                        .addConverterFactory(GsonConverterFactory.create())
+                        .build()
+
+                    currentBaseUrl = baseUrl
+                }
+            }
+        }
+
+        return retrofit!!
     }
 
-    fun init (context: Context){
-        val refreshApi = createRefreshApi()
+    fun authApi(context: Context): AuthApi =
+        getRetrofit(context).create(AuthApi::class.java)
 
-        client = OkHttpClient.Builder()
-            .addInterceptor(logging)
-            .addInterceptor(AuthInterceptor(context))
-            .authenticator(TokenAuthenticator(context, refreshApi)) // Agregamos el authenticator
-            .build()
+    fun userDataApi(context: Context): UserDataApi =
+        getRetrofit(context).create(UserDataApi::class.java)
 
-        retrofit = Retrofit.Builder()
-                .baseUrl(BASE_URL)
-                .client(client)
-                .addConverterFactory(GsonConverterFactory.create())
-                .build()
+    fun rankingApi(context: Context): RankingApi =
+        getRetrofit(context).create(RankingApi::class.java)
 
-        authApi = retrofit.create(AuthApi::class.java)
-        userDataApi = retrofit.create(UserDataApi::class.java)
-        rankingApi = retrofit.create(RankingApi::class.java)
-        residuosApi = retrofit.create(ResiduosApi::class.java)
-        residuoStatApi = retrofit.create(ResiduoStatApi::class.java)
-    }
+    fun residuosApi(context: Context): ResiduosApi =
+        getRetrofit(context).create(ResiduosApi::class.java)
+
+    fun residuoStatApi(context: Context): ResiduoStatApi =
+        getRetrofit(context).create(ResiduoStatApi::class.java)
 }

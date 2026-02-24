@@ -1,14 +1,9 @@
 package com.example.estacion_residuos.ui.stats
 
-import android.app.DatePickerDialog
-import android.content.res.Resources
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageView
 import android.widget.TextView
-import androidx.annotation.RequiresApi
 import com.example.estacion_residuos.R
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels

@@ -6,6 +6,7 @@ import com.example.estacion_residuos.data.local.db.seed.DatabaseSeed
 import com.example.estacion_residuos.data.remote.OsmdroidInitializer
 import com.example.estacion_residuos.data.remote.RetrofitClient
 import com.example.estacion_residuos.data.remote.ServicioMailBeneficiosRetrofit
+import com.example.estacion_residuos.repository.AuthRepository
 import com.example.estacion_residuos.repository.BeneficioRepository
 import com.example.estacion_residuos.repository.BosqueRepository
 import com.example.estacion_residuos.repository.CanjeRepository
@@ -25,23 +26,21 @@ class EstacionReciclajeApplication : Application() {
     val canjeRepository by lazy { CanjeRepository(database.canjeDao(),database.usuarioDao()) }
     val escaneosRepository by lazy { ResiduoEscaneadoRepository(database.residuoEscaneadoDao()) }
 
-    val residuosRepository by lazy { ResiduosRepository() }
-    val userDataRepository by lazy { UserDataRepository() }
     val bosqueRepository by lazy { BosqueRepository(database.bosqueDao()) }
     val quizGameRepository by lazy { QuizRepository(database.juegoDao(), database.residuoEscaneadoDao()) }
     val preguntaRepository by lazy { PreguntaRepository(database.preguntaDao()) }
     val reportesResiduosRepository by lazy { ReporteResiduoRepository(database.reporteResiduoDao()) }
-    val residuoStatRepository by lazy { ResiduoStatRepository(database.residuoEscaneadoDao()) }
-
     val puntosStatsRepository by lazy { PuntosStatsRepository(database.residuoEscaneadoDao()) }
 
     val beneficioRepository by lazy { BeneficioRepository(database.beneficioDao()) }
-
+    val residuosRepository by lazy { ResiduosRepository(applicationContext) }
+    val residuoStatRepository by lazy { ResiduoStatRepository(RetrofitClient.residuoStatApi(applicationContext), database.residuoEscaneadoDao()) }
+    val userDataRepository by lazy { UserDataRepository(applicationContext) }
+    val authRepository by lazy { AuthRepository(applicationContext) }
 
     override fun onCreate() {
         super.onCreate()
         OsmdroidInitializer.init(this)
-        RetrofitClient.init(this)
         ServicioMailBeneficiosRetrofit.init(this)
         DatabaseSeed.seedPreguntasIfNeeded(this)
     }

@@ -1,14 +1,13 @@
 package com.example.estacion_residuos.repository
 
-import android.util.Log
+import android.content.Context
 import com.example.estacion_residuos.data.remote.RetrofitClient
-import com.example.estacion_residuos.data.remote.model.ranking.Ranking
-import com.example.estacion_residuos.data.remote.model.ranking.RankingApi
-import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.data.remote.model.ranking.UserRanking
 
 
-class RankingRepository(private val rankingApi: RankingApi = RetrofitClient.rankingApi) {
+class RankingRepository(private val context: Context) {
+    private val rankingApi
+        get() = RetrofitClient.rankingApi(context.applicationContext)
 
     suspend fun getRankingSemanal(tipoResiduo: String?): List<UserRanking>{
         return rankingApi.getRankingSemanal( tipoResiduo)
@@ -17,5 +16,4 @@ class RankingRepository(private val rankingApi: RankingApi = RetrofitClient.rank
     suspend fun getRankingHistorico(tipoResiduo: String?): List<UserRanking>{
         return rankingApi.getRankingGeneral(tipoResiduo)
     }
-
 }

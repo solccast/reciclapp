@@ -7,14 +7,10 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.setupWithNavController
 import com.example.estacion_residuos.databinding.ActivityMainBinding
-import com.example.estacion_residuos.repository.AuthRepository
 import com.example.estacion_residuos.ui.auth.AuthEvents
 import com.example.estacion_residuos.ui.auth.AuthViewModel
 import com.example.estacion_residuos.ui.auth.AuthViewModelFactory
@@ -29,10 +25,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: NavController
 
-    private val authViewModel: AuthViewModel by viewModels {
-        AuthViewModelFactory(AuthRepository())
-    }
-
+    private val authViewModel: AuthViewModel by viewModels {AuthViewModelFactory(
+        (application as EstacionReciclajeApplication).authRepository) }
     //Esto es para refrescar el home al volver del scanner
     private val scannerLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
