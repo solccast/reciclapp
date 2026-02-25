@@ -21,6 +21,7 @@ import com.example.estacion_residuos.data.config.AppConfigManager
 import com.example.estacion_residuos.databinding.ActivityLoginBinding
 import com.example.estacion_residuos.ui.maps.RecyclingMapActivity
 import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
+import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 
 class LoginActivity : AppCompatActivity() {
 
@@ -124,10 +125,14 @@ class LoginActivity : AppCompatActivity() {
                 urlInput += "/"
             }
             AppConfigManager.saveBaseUrl(this, urlInput)
-            // Resetea retrofit
-            Toast.makeText(this, "Configuración guardada", Toast.LENGTH_SHORT).show()
             dialog.dismiss()
-            recreate()
+            showGreenOkayDialog(
+                context = this,
+                title = "Configuración guardada",
+                description = "La URL del servidor fue actualizada correctamente."
+            ).setOnDismissListener {
+                recreate() // Recrea la Activity recién cuando el usuario cierra el diálogo
+            }
         }
 
         btnCancelar.setOnClickListener {

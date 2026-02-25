@@ -28,3 +28,17 @@ fun showGreenOkayDialog(context: Context, title: String, description: String): D
     dialog.show()
     return dialog
 }
+
+fun showRedErrorDialog(context: Context, title: String, description: String): Dialog {
+    val dialog = Dialog(context)
+    dialog.setContentView(R.layout.dialog_detalle_error)
+    dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+    val btnCerrar = dialog.findViewById<Button>(R.id.btnCerrarPopup)
+    btnCerrar.setOnClickListener { dialog.dismiss() }
+    val tvTitle = dialog.findViewById<TextView>(R.id.tvPopupTitle)
+    val tvDescription = dialog.findViewById<TextView>(R.id.tvPopupDescription)
+    tvTitle.text = title
+    tvDescription.text = description
+    dialog.show()
+    return dialog
+}

@@ -21,6 +21,7 @@ import com.example.estacion_residuos.databinding.FragmentBenefitBinding
 import com.example.estacion_residuos.databinding.DialogConfirmacionBeneficioBinding
 import com.example.estacion_residuos.ui.utils.setupLoading
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
+import com.example.estacion_residuos.ui.utils.showRedErrorDialog
 
 class BenefitFragment : Fragment() {
 
@@ -86,14 +87,15 @@ class BenefitFragment : Fragment() {
                     "No te olvides de chequear la carpeta de spam :)"
                 )
             }.onFailure {
-                Toast.makeText(
+                showRedErrorDialog(
                     requireContext(),
-                    it.message ?: "Error al realizar canje",
-                    Toast.LENGTH_LONG
-                ).show()
+                    "Error al realizar canje",
+                    it.message ?: "Ocurrió un error inesperado"
+                )
             }
         }
     }
+
     private fun mostrarPopupConfirmacion(beneficio: Beneficio) {
         val dialogBinding =
             DialogConfirmacionBeneficioBinding.inflate(layoutInflater)
