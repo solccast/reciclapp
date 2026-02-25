@@ -79,19 +79,21 @@ class BenefitFragment : Fragment() {
             }
         }
 
-        viewModel.estadoCanje.observe(viewLifecycleOwner) { result ->
-            result.onSuccess {
-                showGreenOkayDialog(
-                    requireContext(),
-                    "¡Canje de puntos realizado!",
-                    "No te olvides de chequear la carpeta de spam :)"
-                )
-            }.onFailure {
-                showRedErrorDialog(
-                    requireContext(),
-                    "Error al realizar canje",
-                    it.message ?: "Ocurrió un error inesperado"
-                )
+        viewModel.estadoCanje.observe(viewLifecycleOwner) { event ->
+            event.getContentIfNotHandled()?.let {result ->
+                result.onSuccess {
+                    showGreenOkayDialog(
+                        requireContext(),
+                        "¡Canje de puntos realizado!",
+                        "No te olvides de chequear la carpeta de spam :)"
+                    )
+                }.onFailure {
+                    showRedErrorDialog(
+                        requireContext(),
+                        "Error al realizar canje",
+                        it.message ?: "Ocurrió un error inesperado"
+                    )
+                }
             }
         }
     }

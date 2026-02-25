@@ -1,16 +1,15 @@
 package com.example.estacion_residuos.ui.benefit;
 
-import android.R
 import com.example.estacion_residuos.repository.BeneficioRepository;
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.estacion_residuos.data.exception.BeneficioException
 import com.example.estacion_residuos.data.local.entities.Beneficio
 import com.example.estacion_residuos.repository.CanjeRepository
+import com.example.estacion_residuos.ui.utils.Event
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
@@ -18,15 +17,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class BeneficioViewModel(private val userId: Int, private val repository: BeneficioRepository, private val canjeRepository: CanjeRepository): ViewModel(){
-    //val listaBeneficios: LiveData<List<Beneficio>> = repository.getBeneficiosDisponibles().asLiveData()
-
     private val _listaBeneficios = MutableLiveData<List<Beneficio>>()
     val listaBeneficios: LiveData<List<Beneficio>> = _listaBeneficios
 
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
-    private val _estadoCanje = MutableLiveData<Result<Unit>>()
-    val estadoCanje: LiveData<Result<Unit>> = _estadoCanje
+    private val _estadoCanje = MutableLiveData<Event<Result<Unit>>>()
+    val estadoCanje: LiveData<Event<Result<Unit>>> = _estadoCanje
 
     val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
@@ -56,9 +53,9 @@ class BeneficioViewModel(private val userId: Int, private val repository: Benefi
                 val result = withContext(Dispatchers.IO){
                     canjeRepository.realizarCanje(userId, email, beneficio)
                 }
-                _estadoCanje.value = result
+                _estadoCanje.value = Event(result)
             } catch (e: BeneficioException){
-                _estadoCanje.value = Result.failure(e)
+                _estadoCanje.value = Event(Result.failure(e))
             } finally {
                 _isLoading.postValue(false)
             }
