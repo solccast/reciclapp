@@ -50,7 +50,7 @@ class UserBeneficioCanjeTest {
 
     //--------------- TESTS ----------------
     @Test
-    fun insertUsuario_andGetById() {
+    fun insertUsuario_andGetById() = runBlocking {
         val usuario = Usuario(
             userId = 1,
             username = "sol",
@@ -75,7 +75,8 @@ class UserBeneficioCanjeTest {
             puntosNecesarios = 50
         )
 
-        beneficioDao.insertAll(beneficio)
+
+        beneficioDao.insertAll(listOf(beneficio))
 
         val beneficios = beneficioDao.getBeneficiosDisponibles().first()
 
@@ -100,7 +101,7 @@ class UserBeneficioCanjeTest {
             descripcion = "Café chico",
             puntosNecesarios = 50
         )
-        beneficioDao.insertAll(beneficio)
+        beneficioDao.insertAll(listOf(beneficio))
 
         // Canje
         val canje = Canje(
@@ -123,7 +124,7 @@ class UserBeneficioCanjeTest {
         val beneficio = Beneficio(1, "Café", "Café chico", 50)
 
         usuarioDao.insertUser(usuario)
-        beneficioDao.insertAll(beneficio)
+        beneficioDao.insertAll(listOf(beneficio))
 
         canjeDao.insert(
             Canje(userId = 1, beneficioId = 1, timestamp = Date())
