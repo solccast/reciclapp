@@ -22,6 +22,9 @@ import com.example.estacion_residuos.databinding.ActivityLoginBinding
 import com.example.estacion_residuos.ui.maps.RecyclingMapActivity
 import com.example.estacion_residuos.ui.signup.UserDataViewModelFactory
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 class LoginActivity : AppCompatActivity() {
 
@@ -44,6 +47,13 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, systemBars.top, 0, systemBars.bottom)
+            insets
+        }
 
         initListeners()
         observeAuthViewModel()

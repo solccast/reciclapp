@@ -3,7 +3,9 @@ package com.example.estacion_residuos.ui.canjes
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -18,8 +20,15 @@ import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.progressindicator.CircularProgressIndicator
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.estacion_residuos.databinding.FragmentBenefitBinding
+import com.example.estacion_residuos.databinding.FragmentCanjesBinding
+import com.example.estacion_residuos.databinding.FragmentPuntosStatsBinding
 
 class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
+    private var _binding: FragmentCanjesBinding? = null
+    private val binding get() = _binding!!
     private val viewModel: CanjesPuntosViewModel by viewModels {
         val userId = SessionManager.getUserId(requireContext()) ?: 0
         CanjesPuntosViewModelFactory(userId, (requireActivity().application as EstacionReciclajeApplication).canjeRepository)
@@ -27,8 +36,24 @@ class CanjesPuntosFragment: Fragment(R.layout.fragment_canjes) {
     val colorSeleccionado = Color.parseColor("#95A952")
     val colorNormal = Color.parseColor("#F1F5E9")
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentCanjesBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.headerContainerCanjes) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, systemBars.top, 0, 0)
+            insets
+        }
+
         /* Por defecto al inicio la lista mostrará el chip de esta semana*/
         val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupPeriodo)
         chipGroup.check(R.id.chipSemana)

@@ -22,6 +22,8 @@ import com.example.estacion_residuos.databinding.DialogConfirmacionBeneficioBind
 import com.example.estacion_residuos.ui.utils.setupLoading
 import com.example.estacion_residuos.ui.utils.showGreenOkayDialog
 import com.example.estacion_residuos.ui.utils.showRedErrorDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class BenefitFragment : Fragment() {
 
@@ -49,6 +51,12 @@ class BenefitFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.headerContainer) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, systemBars.top, 0, 0)
+            insets
+        }
 
         binding.btnHistorialCanjes.setOnClickListener {
             findNavController()

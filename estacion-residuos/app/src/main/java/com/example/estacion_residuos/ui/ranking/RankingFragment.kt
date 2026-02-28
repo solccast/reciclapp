@@ -2,7 +2,9 @@ package com.example.estacion_residuos.ui.ranking
 
 import android.os.Bundle
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.ImageView
@@ -22,16 +24,39 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.progressindicator.CircularProgressIndicator
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.estacion_residuos.databinding.FragmentBenefitBinding
+import com.example.estacion_residuos.databinding.FragmentPuntosStatsBinding
+import com.example.estacion_residuos.databinding.FragmentRankingBinding
 
 class RankingFragment: Fragment(R.layout.fragment_ranking) {
+
+    private var _binding: FragmentRankingBinding? = null
+    private val binding get() = _binding!!
     private val viewModel: RankingViewModel by viewModels {
         RankingViewModelFactory(RankingRepository(requireContext()))
     }
     private var semanal = true
     private var materialSeleccionado: TipoResiduo? = null //Tomaré null como que ignifica el global o todos
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentRankingBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.headerContainer) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, systemBars.top, 0, 0)
+            insets
+        }
 
         val ivBack = view.findViewById<ImageView>(R.id.ivBack)
         ivBack.setOnClickListener {

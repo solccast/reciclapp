@@ -18,6 +18,8 @@ import com.example.estacion_residuos.databinding.FragmentListScansBinding
 import com.example.estacion_residuos.repository.QuizRepository
 import com.example.estacion_residuos.repository.ResiduoEscaneadoRepository
 import com.example.estacion_residuos.ui.utils.TapTargetUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class ListScansViewModelFactory(
     private val escaneosRepo: ResiduoEscaneadoRepository,
@@ -59,6 +61,12 @@ class ListScansFragment : Fragment() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.headerContainer) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, systemBars.top, 0, 0)
+            insets
+        }
 
 
         setupRecycler()

@@ -18,6 +18,9 @@ import com.example.estacion_residuos.ui.auth.LoginActivity
 import com.example.estacion_residuos.ui.auth.SessionState
 import com.example.estacion_residuos.ui.scanner.ScannerActivity
 import kotlinx.coroutines.launch
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 
 class MainActivity : AppCompatActivity() {
@@ -42,8 +45,26 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
         initNavigation()
         observeSession()
+
+        // Inset para el BottomNavigationView
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNavView) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(0, 0, 0, systemBars.bottom)
+            insets
+        }
+
+        // Inset para el FAB
+        ViewCompat.setOnApplyWindowInsetsListener(binding.fabScanner) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val params = view.layoutParams as androidx.constraintlayout.widget.ConstraintLayout.LayoutParams
+            params.bottomMargin = systemBars.bottom + (16 * resources.displayMetrics.density).toInt()
+            view.layoutParams = params
+            insets
+        }
 
         lifecycleScope.launch {
                 AuthEvents.logoutEvent.collect {

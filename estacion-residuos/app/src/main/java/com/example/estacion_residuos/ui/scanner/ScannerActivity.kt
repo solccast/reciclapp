@@ -23,6 +23,9 @@ import org.json.JSONObject
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.estacion_residuos.EstacionReciclajeApplication
 import com.example.estacion_residuos.data.models.TipoResiduo
 import com.example.estacion_residuos.data.session.SessionManager
@@ -59,6 +62,13 @@ class ScannerActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, systemBars.top, 0, systemBars.bottom)
+            insets
+        }
 
         binding = ActivityScannerBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -216,8 +226,8 @@ class ScannerActivity : AppCompatActivity() {
         dialog.show()
 
         //Modifico el tamaño de la card
-        val width = (280 * resources.displayMetrics.density).toInt()
-        val height = (430 * resources.displayMetrics.density).toInt()
+        val width = (300 * resources.displayMetrics.density).toInt()
+        val height = (450 * resources.displayMetrics.density).toInt()
         dialog.window?.setLayout(width, height)
     }
 
@@ -244,8 +254,8 @@ class ScannerActivity : AppCompatActivity() {
             dialog.show()
 
             // Modifico el tamaño de la card
-            val width = (280 * resources.displayMetrics.density).toInt()
-            val height = (430 * resources.displayMetrics.density).toInt()
+            val width = (300 * resources.displayMetrics.density).toInt()
+            val height = (450 * resources.displayMetrics.density).toInt()
             dialog.window?.setLayout(width, height)
         }
     }
