@@ -29,7 +29,7 @@
             android:id="@+id/tvVerLogros"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
+            android:alpha="0.4"
             android:text="Ver logros"
             android:textSize="18sp"
             android:padding="12dp"/>

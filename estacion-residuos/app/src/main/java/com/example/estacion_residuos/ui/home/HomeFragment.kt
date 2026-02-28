@@ -104,7 +104,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                scaleType = ImageView.ScaleType.FIT_XY
+                scaleType = ImageView.ScaleType.CENTER_CROP
             }
         }
 
