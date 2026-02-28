@@ -1,7 +1,30 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.Estacionresiduos" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="android:windowBackground">#121212</item>
+        <item name="android:statusBarColor">#121212</item>
+        <item name="android:screenOrientation">portrait</item>
+    </style>
+
+    <style name="MiTemaInputNegro">
+        <item name="colorControlActivated">#FFFFFF</item>
+        <item name="colorControlHighlight">#33FFFFFF</item>
+    </style>
+
+    <style name="ThemeBottomNavLocal">
+        <item name="colorSecondaryContainer">#2C2C2C</item> <item name="colorOnSecondaryContainer">#FFFFFF</item>
+    </style>
+
+    <style name="Widget.App.Chip.Materiales" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:textColor">#E0E0E0</item>
+        <item name="checkedIconTint">#FFFFFF</item>
+        <item name="rippleColor">#20FFFFFF</item>
+    </style>
+
+    <style name="HeaderTitle">
+        <item name="android:textColor">#F5F5F5</item>
+    </style>
+
+    <style name="HeaderIcon">
+        <item name="android:tint">#FFFFFF</item>
     </style>
 </resources>

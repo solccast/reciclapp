@@ -39,7 +39,9 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_input_normal"
                 android:hint="@string/text_example_input_user"
-                android:inputType="text" />
+                android:inputType="text"
+                android:theme="@style/MiTemaInputNegro"
+                android:textCursorDrawable="@drawable/cursor"/>
 
             <!-- Mensaje de error si el input esta vacio username -->
             <TextView
@@ -74,6 +76,8 @@
                     android:hint="@string/text_example_input_password"
                     android:inputType="textPassword"
                     android:background="@drawable/bg_input_normal"
+                    android:theme="@style/MiTemaInputNegro"
+                    android:textCursorDrawable="@drawable/cursor"
                     android:layout_marginBottom="8dp"
                     android:paddingEnd="48dp"
 
